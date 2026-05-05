@@ -89,14 +89,18 @@ button {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    width: 140px;
-    height: 250px;
-    background: #111827;
-    border: 1px solid #1f2937;
-    padding: 10px;
-    font-size: 12px;
-    color: #9ca3af;
+
+    width: 300px;      /* 🔥 sesuai iklan */
+    height: 250px;     /* 🔥 sesuai iklan */
+
+    background: transparent; /* biar tidak ganggu ads */
     z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;  /* 🔥 penting supaya tidak pecah */
 }
 
 /* LEFT */
