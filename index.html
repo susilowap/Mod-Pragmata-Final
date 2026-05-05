@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusantara Mod - Pragmata</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0;
+    color: #22c55e;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* CARD */
+.card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 14px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #22c55e;
+}
+
+.card h3 {
+    margin: 10px 0;
+    color: #f8fafc;
+}
+
+.card p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.download {
+    background: #22c55e;
+    color: black;
+}
+
+.download:hover {
+    background: #16a34a;
+}
+
+.unlock {
+    background: #3b82f6;
+    color: white;
+}
+
+.unlock:hover {
+    background: #2563eb;
+}
+
+.timer {
+    font-size: 12px;
+    margin-top: 8px;
+    color: #facc15;
+}
+
+/* YOUTUBE BUTTON */
+.youtube {
+    background: #ef4444;
+    color: white;
+    margin-top: 20px;
+}
+
+/JUDUL GAME/
+
+header h2 {
+    margin-top: 12px;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+.container {
+    padding-bottom: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nusantara Mod</h1>
+
+    <h2 style="margin:20px 0; color:#d1cfd1;">Mod Pragmata</h2>
+    
+
+    <button class="youtube" onclick="openYT()">
+        🎥 Watch Tutorial YouTube
+    </button>
+</header>
+
+<div class="container">
+
+    <!-- 1 -->
+    <div class="card">
+        <h3>Fluffy Mod Manager</h3>
+        <p>Tools untuk load mod di game</p>
+        <button class="unlock" onclick="unlock(1)">⚡ Unlock</button>
+        <div class="timer" id="timer1"></div>
+        <button class="download" id="btn1" onclick="go(1)" style="display:none;">Download</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+        <h3>Pragmata Bahasa Indonesia</h3>
+        <p>Mod bahasa Indonesia</p>
+        <button class="unlock" onclick="unlock(2)">⚡ Unlock</button>
+        <div class="timer" id="timer2"></div>
+        <button class="download" id="btn2" onclick="go(2)" style="display:none;">Download</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+        <h3>REFramework</h3>
+        <p>Framework untuk modding game</p>
+        <button class="unlock" onclick="unlock(3)">⚡ Unlock</button>
+        <div class="timer" id="timer3"></div>
+        <button class="download" id="btn3" onclick="go(3)" style="display:none;">Download</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+        <h3>Bahan Tambahan</h3>
+        <p>File pendukung mod lainnya</p>
+        <button class="unlock" onclick="unlock(4)">⚡ Unlock</button>
+        <div class="timer" id="timer4"></div>
+        <button class="download" id="btn4" onclick="go(4)" style="display:none;">Download</button>
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   DATA LINK
+========================= */
+const DATA = {
+    1: "https://www.nexusmods.com/site/mods/818?tab=posts",
+    2: "https://www.nexusmods.com/pragmata/mods/33",
+    3: "https://safefileku.com/download/sZ8uIxK4QPnd1KKA",
+    4: "https://safefileku.com/download/nnL2ZqBRinYONasf"
+};
+
+/* YOUTUBE */
+function openYT() {
+    window.open("https://www.youtube.com/watch?v=LSn665PaE0g", "_blank");
+}
+
+/* UNLOCK SYSTEM 5 DETIK */
+function unlock(id) {
+    let t = 5;
+    let box = document.getElementById("timer" + id);
+
+    box.innerHTML = "⏳ Preparing link... " + t;
+
+    let interval = setInterval(() => {
+        t--;
+        box.innerHTML = "⏳ Preparing link... " + t;
+
+        if (t <= 0) {
+            clearInterval(interval);
+            document.getElementById("btn" + id).style.display = "block";
+            box.innerHTML = "✅ Ready";
+        }
+    }, 1000);
+}
+
+/* DOWNLOAD */
+function go(id) {
+    window.location.href = "wait.html?link=" + encodeURIComponent(DATA[id]);
+}
+</script>
+
+</body>
+
+<footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #0b1220;
+    border-top: 1px solid #1f2937;
+    text-align: center;
+    padding: 15px;
+    z-index: 999;
+">
+    <h3 style="color:#22c55e; margin:5px 0;">💖 Dukung Saya</h3>
+
+    <p style="color:#94a3b8; font-size:14px; margin:5px 0;">
+        Jika kamu terbantu dengan mod ini, kamu bisa support saya di:
+    </p>
+
+    <a href="https://saweria.co/Sikepree" target="_blank"
+       style="display:inline-block; margin-top:8px; padding:10px 15px;
+       background:#f97316; color:white; border-radius:8px; text-decoration:none; font-weight:bold;">
+       💖 Dukung di Saweria
+    </a>
+
+    <p style="margin-top:10px; color:#94a3b8; font-size:13px;">
+        Terima kasih sudah menggunakan Nusantara Mod ❤️<br>
+        Support kamu sangat berarti untuk pengembangan mod selanjutnya.
+    </p>
+</footer>
+
+</html>

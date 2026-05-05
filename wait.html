@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusantara Mod - Download Page</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: white;
+}
+
+/* CENTER BOX */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.box {
+    background: linear-gradient(145deg, #0b1220, #111827);
+    padding: 28px;
+    border-radius: 16px;
+    text-align: center;
+    width: 340px;
+    border: 1px solid #1f2937;
+    z-index: 2;
+
+    /* ✨ glow + smooth */
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+h2 {
+    color: #22c55e;
+}
+
+/* TIMER */
+.timer {
+    font-size: 48px;
+    margin: 20px 0;
+    color: #facc15;
+
+    /* ✨ lebih hidup */
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+    animation: pulse 1s infinite;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* tombol start biar lebih “premium” */
+#startBtn {
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    color: white;
+    transition: 0.2s;
+}
+
+#startBtn:hover {
+    transform: scale(1.03);
+}
+
+/* download button */
+#downloadBtn {
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    display: none;
+    color: black;
+    transition: 0.2s;
+}
+
+#downloadBtn:hover {
+    transform: scale(1.03);
+}
+
+/* IKLAN POJOK */
+.ad-left, .ad-right {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 140px;
+    height: 250px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    padding: 10px;
+    font-size: 12px;
+    color: #9ca3af;
+    z-index: 1;
+}
+
+/* LEFT */
+.ad-left {
+    left: 10px;
+}
+
+/* RIGHT */
+.ad-right {
+    right: 10px;
+}
+
+/* MOBILE HIDE */
+@media (max-width: 900px) {
+    .ad-left, .ad-right {
+        display: none;
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- IKLAN KIRI -->
+<div class="ad-left">
+    <script type="text/javascript" src="https://www.profitablecpmratenetwork.com/cmbwr0av?key=1c0928e8919b5e2d57a51dfa6f61dac8"></script>
+</div>
+
+<!-- IKLAN KANAN -->
+<div class="ad-right">
+    📢 Iklan
+</div>
+
+<div class="wrapper">
+
+    <div class="box">
+
+        <h2>Nusantara Mod</h2>
+        <p>Press start to continue download</p>
+
+        <button id="startBtn" onclick="startTimer()">▶ Mulai</button>
+
+        <div class="timer" id="timerBox">-</div>
+
+        <button id="downloadBtn" onclick="goDownload()">⬇ Download</button>
+
+    </div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const target = params.get("link");
+
+/* TIMER 15 DETIK */
+let time = 15;
+let interval;
+
+function startTimer() {
+    document.getElementById("startBtn").style.display = "none";
+
+    let box = document.getElementById("timerBox");
+    box.innerText = time;
+
+    interval = setInterval(() => {
+        time--;
+        box.innerText = time;
+
+        if(time <= 0){
+            clearInterval(interval);
+            box.innerText = "READY";
+            document.getElementById("downloadBtn").style.display = "block";
+        }
+    }, 1000);
+}
+
+/* DOWNLOAD */
+function goDownload() {
+    if(target){
+        window.location.href = target;
+    } else {
+        alert("Link tidak ditemukan!");
+    }
+}
+
+</script>
+
+</body>
+</html>
